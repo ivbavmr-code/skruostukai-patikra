@@ -13,7 +13,8 @@ const CONC = 6;
 const IGNORE = [/^https?:\/\/(www\.)?facebook\.com\//, /^https?:\/\/(www\.)?instagram\.com\//, /^https?:\/\/(www\.)?tiktok\.com\//, /^https?:\/\/e-seimas\.lrs\.lt\//];
 const SOFT = new Set([400, 401, 403, 405, 429, 999]);
 // Svetainės, kurios GitHub serveriams grąžina 404, nors žmogui puslapis yra (2026-12-10: fda.gov – iš kompiuterio 200, iš GitHub 404).
-const SOFT_HOSTS = [/(^|\.)fda\.gov$/];
+// 2026-12-25: canada.ca ir service.simba-dickie.com GitHub serveriams neatsako, nors puslapiai veikia.
+const SOFT_HOSTS = [/(^|\.)fda\.gov$/, /(^|\.)canada\.ca$/, /^service\.simba-dickie\.com$/];
 const SKIP = /add-to-cart=|\/wp-admin|\/feed\/?$|[?&](orderby|filter_|min_price|max_price|rating_filter)=/;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -89,7 +90,7 @@ for (const [u, r] of Object.entries(res)) {
   }
   if (r.s === 200 || r.s === 203 || r.s === 204) { if (r.hops.length && !IGNORE.some(x => x.test(u))) warn.push({ u, s: r.s, why: 'išorinė su peradresavimu → ' + r.final, from }); continue; }
   if (IGNORE.some(x => x.test(u))) continue;
-  if (typeof r.s === 'number' && (SOFT.has(r.s) || (r.s === 404 && SOFT_HOSTS.some(x => x.test(new URL(u).host))))) warn.push({ u, s: r.s, why: 'išorinė – galimai robotų blokavimas, patikrinti naršyklėje', from });
+  if (SOFT.has(r.s) || ((r.s === 404 || String(r.s).startsWith('ERR')) && SOFT_HOSTS.some(x => x.test(new URL(u).host)))) warn.push({ u, s: r.s, why: 'išorinė – galimai robotų blokavimas, patikrinti naršyklėje', from });
   else bad.push({ u, s: r.s, why: 'išorinė', from });
 }
 
