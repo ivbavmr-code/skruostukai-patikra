@@ -1,5 +1,5 @@
 // Patikra po įkėlimo ir kas savaitę.
-// Svečias, be slapukų sutikimo, du pločiai (390 ir 1366 px). Nieko neperka, formų nepateikia.
+// Svečias, be slapukų sutikimo, du pločiai (360 ir 1366 px). Nieko neperka, formų nepateikia.
 // Krenta, jei: puslapis ne 200, tekste PHP klaida, horizontalus slinkimas, mūsų scenarijų klaida konsolėje,
 // arba axe randa NAUJĄ rimtą (serious / critical) prieinamumo pažeidimą, kurio nėra axe-bazine.json.
 // Ekrano nuotraukos ir axe ataskaita – „Artifacts“ (palyginti akimis). Pirmas paleidimas be bazinės linijos – tik ataskaita.
@@ -20,7 +20,7 @@ const PAGES = [
   ['virtuve-receptas', '/virtuve/#receptas/RCP-20261130-2343-06'],
   ['krepselis', '/krepselis/'],
 ];
-const WIDTHS = [390, 1366];
+const WIDTHS = [360, 1366];
 const PHP_ERR = /(Fatal error|Parse error|Warning:|Notice:|Kritinė klaida|There has been a critical error)/;
 const OUR_SRC = new RegExp(SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/wp-content/(plugins/skr|plugins/skruostukai|themes/skruostukai)');
 
