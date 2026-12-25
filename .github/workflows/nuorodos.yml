@@ -1,0 +1,31 @@
+# Savaitinė nuorodų patikra pirmadieniais ~7:41 Vilniaus laiku. Tik skaito viešus puslapius.
+# Krenta, kai randama neveikianti nuoroda.
+name: Nuorodų patikra (savaitinė)
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nuorodos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Nuorodos
+        run: node nuorodos.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nuorodos-ataskaita
+          path: nuorodos-ataskaita.json
+          retention-days: 7

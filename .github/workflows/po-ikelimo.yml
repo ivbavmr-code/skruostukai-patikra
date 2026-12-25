@@ -1,0 +1,37 @@
+# Patikra po svetainės pakeitimo (ranka) ir pirmadieniais.
+# Svečias, 390 ir 1366 px: ar puslapiai atsidaro, ar nėra klaidų, horizontalaus slinkimo ir naujų prieinamumo pažeidimų.
+# Nieko neperka, formų nepateikia, slaptažodžių ir raktų nenaudoja.
+name: Patikra po įkėlimo
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patikra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright ir axe
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1 @axe-core/playwright@4.14.1
+          npx playwright install --with-deps chromium
+      - name: Patikra
+        run: node po-ikelimo.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: po-ikelimo
+          path: po-ikelimo/
+          retention-days: 7

@@ -1,5 +1,12 @@
-# Skruostukai.lt apmokėjimo patikra
+# Skruostukai.lt svetainės patikros
 
-Kas 3 valandas svečias įsideda prekę į krepšelį, atidaro apmokėjimą ir patikrina, ar rodomi mokėjimo ir pristatymo būdai. Užsakymo nepateikia.
+Robotas kaip paprastas svečias tikrina viešus skruostukai.lt puslapius. Užsakymų ir formų nepateikia.
 
-Čia laikomas tik šis scenarijus. Slaptažodžių, raktų, klientų duomenų ir svetainės kodo čia nėra ir neturi būti.
+| Patikra | Kada |
+|---|---|
+| Apmokėjimo patikra: ar rodomi mokėjimo ir pristatymo būdai | kas 3 valandas |
+| Patikra po įkėlimo: ar puslapiai atsidaro be klaidų telefone ir kompiuteryje | ranka ir pirmadieniais |
+| Nuorodų patikra: ar veikia visos nuorodos | pirmadieniais |
+| Greitis: puslapių greitis telefone | pirmadieniais |
+
+Slaptažodžių, raktų, klientų duomenų ir svetainės kodo čia nėra ir neturi būti.

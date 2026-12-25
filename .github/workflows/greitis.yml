@@ -1,0 +1,32 @@
+# Savaitinis greičio skenavimas telefonui pirmadieniais ~6:23 Vilniaus laiku. Tik skaito viešus puslapius.
+name: Greitis (savaitinis)
+
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  greitis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unlighthouse
+        run: npx --yes -p @unlighthouse/cli@0.20.0 unlighthouse-ci --config-file unlighthouse.config.mjs --build-static
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: greicio-ataskaita
+          path: .unlighthouse
+          retention-days: 30
+          include-hidden-files: true
