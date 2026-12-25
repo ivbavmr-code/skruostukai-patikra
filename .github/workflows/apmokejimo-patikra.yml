@@ -1,0 +1,39 @@
+# Apmokėjimo kelio patikra kas 3 val.
+# Svečias įsideda prekę ir atidaro apmokėjimą; užsakymo nepateikia.
+# Slaptažodžių ir raktų nenaudoja. Nepavykus GitHub siunčia laišką.
+name: Apmokėjimo patikra
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patikra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Patikra
+        run: node apmokejimo-patikra.mjs
+      - name: Ekrano nuotrauka nepavykus
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apmokejimo-klaida
+          path: patikra-klaida.png
+          if-no-files-found: ignore
+          retention-days: 7
